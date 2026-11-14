@@ -11,8 +11,9 @@
     }
   ],
   "require": {
+    "php": "^8.5",
     "jschreuder/middle": "4.0.0-beta1",
-    "jschreuder/middle-di": "1.1.0",
+    "jschreuder/middle-di": "^2.0",
     "laminas/laminas-diactoros": "^3.8",
     "laminas/laminas-httphandlerrunner": "^2.13",
     "monolog/monolog": "^3.9",

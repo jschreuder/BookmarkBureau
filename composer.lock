@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0b208e3f1cd5de2ab2e00811509f6756",
+    "content-hash": "0075892960bc58d00ac86d32b555b34c",
     "packages": [
         {
             "name": "brick/math",
@@ -511,20 +511,20 @@
         },
         {
             "name": "jschreuder/middle-di",
-            "version": "1.1.0",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jschreuder/Middle-DI.git",
-                "reference": "b2c820575f1aff2bef8b16c38c04632c14801779"
+                "reference": "ce2f4df7e27b4b4420d669afaf6e041f5addfa16"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jschreuder/Middle-DI/zipball/b2c820575f1aff2bef8b16c38c04632c14801779",
-                "reference": "b2c820575f1aff2bef8b16c38c04632c14801779",
+                "url": "https://api.github.com/repos/jschreuder/Middle-DI/zipball/ce2f4df7e27b4b4420d669afaf6e041f5addfa16",
+                "reference": "ce2f4df7e27b4b4420d669afaf6e041f5addfa16",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.3"
+                "php": ">=8.5"
             },
             "require-dev": {
                 "mockery/mockery": "^1.6",
@@ -549,9 +549,9 @@
             "description": "A typehintable dependency injection container.",
             "support": {
                 "issues": "https://github.com/jschreuder/Middle-DI/issues",
-                "source": "https://github.com/jschreuder/Middle-DI/tree/1.1.0"
+                "source": "https://github.com/jschreuder/Middle-DI/tree/2.0.0"
             },
-            "time": "2025-11-24T15:52:03+00:00"
+            "time": "2026-11-14T11:09:11+00:00"
         },
         {
             "name": "laminas/laminas-diactoros",
@@ -6488,7 +6488,9 @@
     },
     "prefer-stable": false,
     "prefer-lowest": false,
-    "platform": {},
+    "platform": {
+        "php": "^8.5"
+    },
     "platform-dev": {},
     "plugin-api-version": "2.6.0"
 }

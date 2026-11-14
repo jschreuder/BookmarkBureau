@@ -2,13 +2,13 @@
 
 ## Project Overview
 
-BookmarkBureau is a bookmark management application demonstrating clean architecture with PHP 8.4 and Angular 22. This is a **demonstration project** showcasing the Middle Framework's patterns and compile-time dependency injection.
+BookmarkBureau is a bookmark management application demonstrating clean architecture with PHP 8.5 and Angular 22. This is a **demonstration project** showcasing the Middle Framework's patterns and compile-time dependency injection.
 
 **Monorepo Structure:** PHP backend at root, Angular frontend in `/frontend/` directory.
 
 ## Tech Stack
 
-- **Language:** PHP 8.4+ (uses property hooks)
+- **Language:** PHP 8.5+ (uses property hooks)
 - **Framework:** Middle (custom PSR-15 micro-framework with compile-time DI)
 - **Testing:** Pest 4.1+ (NOT PHPUnit)
 - **Database:** PDO with binary UUID storage (CHAR(16))

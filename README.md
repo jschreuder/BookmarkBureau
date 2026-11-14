@@ -20,7 +20,7 @@ BookmarkBureau is a real-world application demonstrating how to build production
 - ✅ **Clean architecture** - Action pattern, DDD principles, Repository pattern
 - ✅ **Zero magic** - Explicit code, no hidden behavior, full IDE support
 - ✅ **High quality** - SonarCloud Grade A ratings, comprehensive test coverage
-- ✅ **Modern PHP** - PHP 8.4 features including property hooks
+- ✅ **Modern PHP** - PHP 8.5 features including property hooks
 
 This demonstrates patterns, practices, and architecture that actually work.
 
@@ -290,7 +290,7 @@ Access the application at `http://localhost:8080`
 
 ### Local Development
 
-**Requirements**: PHP 8.4+, Composer, MySQL 8.0+ or SQLite
+**Requirements**: PHP 8.5+, Composer, MySQL 8.0+ or SQLite
 
 ```bash
 git clone https://github.com/jschreuder/BookmarkBureau.git
