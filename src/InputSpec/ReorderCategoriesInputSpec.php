@@ -5,8 +5,8 @@ namespace jschreuder\BookmarkBureau\InputSpec;
 use InvalidArgumentException;
 use jschreuder\BookmarkBureau\Util\Filter;
 use jschreuder\Middle\Exception\ValidationFailedException;
-use Respect\Validation\Exceptions\NestedValidationException;
-use Respect\Validation\Validator;
+use Respect\Validation\Exceptions\ValidationException;
+use Respect\Validation\ValidatorBuilder as Validator;
 
 final class ReorderCategoriesInputSpec implements InputSpecInterface
 {
@@ -82,13 +82,13 @@ final class ReorderCategoriesInputSpec implements InputSpecInterface
         $fields ??= $this->getAvailableFields();
         foreach ($fields as $field) {
             match ($field) {
-                "dashboard_id" => $validator->key(
+                "dashboard_id" => $validator = $validator->key(
                     "dashboard_id",
-                    Validator::notEmpty()->uuid(),
+                    Validator::notFalsy()->uuid(),
                 ),
-                "categories" => $validator->key(
+                "categories" => $validator = $validator->key(
                     "categories",
-                    Validator::arrayType()->notEmpty(),
+                    Validator::arrayType()->notFalsy(),
                 ),
                 default => throw new InvalidArgumentException(
                     "Unknown field: {$field}",
@@ -98,7 +98,7 @@ final class ReorderCategoriesInputSpec implements InputSpecInterface
 
         try {
             $validator->assert($data);
-        } catch (NestedValidationException $exception) {
+        } catch (ValidationException $exception) {
             throw new ValidationFailedException($exception->getMessages());
         }
 
@@ -112,13 +112,13 @@ final class ReorderCategoriesInputSpec implements InputSpecInterface
 
         $categoryValidator = Validator::each(
             Validator::arrayType()
-                ->key("category_id", Validator::notEmpty()->uuid())
+                ->key("category_id", Validator::notFalsy()->uuid())
                 ->key("sort_order", Validator::intType()->positive()),
         );
 
         try {
             $categoryValidator->assert($categories);
-        } catch (NestedValidationException $exception) {
+        } catch (ValidationException $exception) {
             throw new ValidationFailedException($exception->getMessages());
         }
     }

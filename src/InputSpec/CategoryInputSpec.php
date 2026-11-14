@@ -5,8 +5,8 @@ namespace jschreuder\BookmarkBureau\InputSpec;
 use InvalidArgumentException;
 use jschreuder\BookmarkBureau\Util\Filter;
 use jschreuder\Middle\Exception\ValidationFailedException;
-use Respect\Validation\Exceptions\NestedValidationException;
-use Respect\Validation\Validator;
+use Respect\Validation\Exceptions\ValidationException;
+use Respect\Validation\ValidatorBuilder as Validator;
 
 final class CategoryInputSpec implements InputSpecInterface
 {
@@ -70,25 +70,25 @@ final class CategoryInputSpec implements InputSpecInterface
         $fields ??= $this->getAvailableFields();
         foreach ($fields as $field) {
             match ($field) {
-                "category_id" => $validator->key(
+                "category_id" => $validator = $validator->key(
                     "category_id",
-                    Validator::notEmpty()->uuid(),
+                    Validator::notFalsy()->uuid(),
                 ),
-                "dashboard_id" => $validator->key(
+                "dashboard_id" => $validator = $validator->key(
                     "dashboard_id",
-                    Validator::notEmpty()->uuid(),
+                    Validator::notFalsy()->uuid(),
                 ),
-                "title" => $validator->key(
+                "title" => $validator = $validator->key(
                     "title",
-                    Validator::notEmpty()->length(1, 256),
+                    Validator::after(static fn($i) => is_int($i) ? (string) $i : $i, Validator::notBlank()->length(Validator::between(1, 256))),
                 ),
-                "color" => $validator->key(
+                "color" => $validator = $validator->key(
                     "color",
-                    Validator::optional(Validator::stringType()->hexRgbColor()),
+                    Validator::undefOr(Validator::stringType()->hexRgbColor()),
                 ),
-                "sort_order" => $validator->key(
+                "sort_order" => $validator = $validator->key(
                     "sort_order",
-                    Validator::optional(Validator::intType()),
+                    Validator::undefOr(Validator::intType()),
                 ),
                 default => throw new InvalidArgumentException(
                     "Unknown field: {$field}",
@@ -98,7 +98,7 @@ final class CategoryInputSpec implements InputSpecInterface
 
         try {
             $validator->assert($data);
-        } catch (NestedValidationException $exception) {
+        } catch (ValidationException $exception) {
             // Get all error messages as an array
             throw new ValidationFailedException($exception->getMessages());
         }

@@ -5,8 +5,8 @@ namespace jschreuder\BookmarkBureau\InputSpec;
 use InvalidArgumentException;
 use jschreuder\BookmarkBureau\Util\Filter;
 use jschreuder\Middle\Exception\ValidationFailedException;
-use Respect\Validation\Exceptions\NestedValidationException;
-use Respect\Validation\Validator;
+use Respect\Validation\Exceptions\ValidationException;
+use Respect\Validation\ValidatorBuilder as Validator;
 
 final class LinkInputSpec implements InputSpecInterface
 {
@@ -72,22 +72,22 @@ final class LinkInputSpec implements InputSpecInterface
         $fields ??= $this->getAvailableFields();
         foreach ($fields as $field) {
             match ($field) {
-                "link_id" => $validator->key(
+                "link_id" => $validator = $validator->key(
                     "link_id",
-                    Validator::notEmpty()->uuid(),
+                    Validator::notFalsy()->uuid(),
                 ),
-                "url" => $validator->key("url", Validator::notEmpty()->url()),
-                "title" => $validator->key(
+                "url" => $validator = $validator->key("url", Validator::notFalsy()->url()),
+                "title" => $validator = $validator->key(
                     "title",
-                    Validator::notEmpty()->length(1, 256),
+                    Validator::after(static fn($i) => is_int($i) ? (string) $i : $i, Validator::notBlank()->length(Validator::between(1, 256))),
                 ),
-                "description" => $validator->key(
+                "description" => $validator = $validator->key(
                     "description",
-                    Validator::optional(Validator::stringType()),
+                    Validator::undefOr(Validator::stringType()),
                 ),
-                "icon" => $validator->key(
+                "icon" => $validator = $validator->key(
                     "icon",
-                    Validator::optional(Validator::stringType()),
+                    Validator::undefOr(Validator::stringType()),
                 ),
                 default => throw new InvalidArgumentException(
                     "Unknown field: {$field}",
@@ -97,7 +97,7 @@ final class LinkInputSpec implements InputSpecInterface
 
         try {
             $validator->assert($data);
-        } catch (NestedValidationException $exception) {
+        } catch (ValidationException $exception) {
             // Get all error messages as an array
             throw new ValidationFailedException($exception->getMessages());
         }

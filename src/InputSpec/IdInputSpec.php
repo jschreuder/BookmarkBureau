@@ -5,8 +5,8 @@ namespace jschreuder\BookmarkBureau\InputSpec;
 use InvalidArgumentException;
 use jschreuder\BookmarkBureau\Util\Filter;
 use jschreuder\Middle\Exception\ValidationFailedException;
-use Respect\Validation\Exceptions\NestedValidationException;
-use Respect\Validation\Validator;
+use Respect\Validation\Exceptions\ValidationException;
+use Respect\Validation\ValidatorBuilder as Validator;
 
 /**
  * Generic input spec for operations that only require an ID
@@ -56,9 +56,9 @@ final class IdInputSpec implements InputSpecInterface
 
         foreach ($fields as $field) {
             $validator = match ($field) {
-                $this->idName => $validator->key(
+                $this->idName => $validator = $validator->key(
                     $this->idName,
-                    Validator::notEmpty()->uuid(),
+                    Validator::notFalsy()->uuid(),
                 ),
                 default => throw new InvalidArgumentException(
                     "Unknown field: {$field}",
@@ -68,7 +68,7 @@ final class IdInputSpec implements InputSpecInterface
 
         try {
             $validator->assert($data);
-        } catch (NestedValidationException $exception) {
+        } catch (ValidationException $exception) {
             throw new ValidationFailedException($exception->getMessages());
         }
     }

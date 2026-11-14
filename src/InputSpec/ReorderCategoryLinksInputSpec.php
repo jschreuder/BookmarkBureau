@@ -5,8 +5,8 @@ namespace jschreuder\BookmarkBureau\InputSpec;
 use InvalidArgumentException;
 use jschreuder\BookmarkBureau\Util\Filter;
 use jschreuder\Middle\Exception\ValidationFailedException;
-use Respect\Validation\Exceptions\NestedValidationException;
-use Respect\Validation\Validator;
+use Respect\Validation\Exceptions\ValidationException;
+use Respect\Validation\ValidatorBuilder as Validator;
 
 final class ReorderCategoryLinksInputSpec implements InputSpecInterface
 {
@@ -82,13 +82,13 @@ final class ReorderCategoryLinksInputSpec implements InputSpecInterface
         $fields ??= $this->getAvailableFields();
         foreach ($fields as $field) {
             match ($field) {
-                "category_id" => $validator->key(
+                "category_id" => $validator = $validator->key(
                     "category_id",
-                    Validator::notEmpty()->uuid(),
+                    Validator::notFalsy()->uuid(),
                 ),
-                "links" => $validator->key(
+                "links" => $validator = $validator->key(
                     "links",
-                    Validator::arrayType()->notEmpty(),
+                    Validator::arrayType()->notFalsy(),
                 ),
                 default => throw new InvalidArgumentException(
                     "Unknown field: {$field}",
@@ -98,7 +98,7 @@ final class ReorderCategoryLinksInputSpec implements InputSpecInterface
 
         try {
             $validator->assert($data);
-        } catch (NestedValidationException $exception) {
+        } catch (ValidationException $exception) {
             throw new ValidationFailedException($exception->getMessages());
         }
 
@@ -112,13 +112,13 @@ final class ReorderCategoryLinksInputSpec implements InputSpecInterface
 
         $linkValidator = Validator::each(
             Validator::arrayType()
-                ->key("link_id", Validator::notEmpty()->uuid())
+                ->key("link_id", Validator::notFalsy()->uuid())
                 ->key("sort_order", Validator::intType()->positive()),
         );
 
         try {
             $linkValidator->assert($links);
-        } catch (NestedValidationException $exception) {
+        } catch (ValidationException $exception) {
             throw new ValidationFailedException($exception->getMessages());
         }
     }

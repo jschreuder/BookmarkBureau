@@ -5,8 +5,8 @@ namespace jschreuder\BookmarkBureau\InputSpec;
 use InvalidArgumentException;
 use jschreuder\BookmarkBureau\Util\Filter;
 use jschreuder\Middle\Exception\ValidationFailedException;
-use Respect\Validation\Exceptions\NestedValidationException;
-use Respect\Validation\Validator;
+use Respect\Validation\Exceptions\ValidationException;
+use Respect\Validation\ValidatorBuilder as Validator;
 
 final class TagInputSpec implements InputSpecInterface
 {
@@ -52,13 +52,13 @@ final class TagInputSpec implements InputSpecInterface
         $fields ??= $this->getAvailableFields();
         foreach ($fields as $field) {
             match ($field) {
-                "tag_name" => $validator->key(
+                "tag_name" => $validator = $validator->key(
                     "tag_name",
-                    Validator::notEmpty()->length(1, 256),
+                    Validator::after(static fn($i) => is_int($i) ? (string) $i : $i, Validator::notBlank()->length(Validator::between(1, 256))),
                 ),
-                "color" => $validator->key(
+                "color" => $validator = $validator->key(
                     "color",
-                    Validator::optional(Validator::stringType()),
+                    Validator::undefOr(Validator::stringType()),
                 ),
                 default => throw new InvalidArgumentException(
                     "Unknown field: {$field}",
@@ -68,7 +68,7 @@ final class TagInputSpec implements InputSpecInterface
 
         try {
             $validator->assert($data);
-        } catch (NestedValidationException $exception) {
+        } catch (ValidationException $exception) {
             throw new ValidationFailedException($exception->getMessages());
         }
     }

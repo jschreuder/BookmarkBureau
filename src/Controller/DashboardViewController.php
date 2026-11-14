@@ -12,7 +12,7 @@ use jschreuder\Middle\Controller\RequestValidatorInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Ramsey\Uuid\Uuid;
-use Respect\Validation\Validator as v;
+use Respect\Validation\ValidatorBuilder as v;
 
 /**
  * Controller for retrieving a complete dashboard with all its related data
@@ -55,7 +55,7 @@ final readonly class DashboardViewController implements
             throw new InvalidArgumentException("Dashboard ID is required");
         }
 
-        if (!v::uuid()->validate($data["dashboard_id"])) {
+        if (!v::uuid()->isValid($data["dashboard_id"])) {
             throw new InvalidArgumentException("Invalid dashboard ID format");
         }
     }

@@ -5,8 +5,8 @@ namespace jschreuder\BookmarkBureau\InputSpec;
 use InvalidArgumentException;
 use jschreuder\BookmarkBureau\Util\Filter;
 use jschreuder\Middle\Exception\ValidationFailedException;
-use Respect\Validation\Exceptions\NestedValidationException;
-use Respect\Validation\Validator;
+use Respect\Validation\Exceptions\ValidationException;
+use Respect\Validation\ValidatorBuilder as Validator;
 
 final class CategoryLinkInputSpec implements InputSpecInterface
 {
@@ -52,13 +52,13 @@ final class CategoryLinkInputSpec implements InputSpecInterface
         $fields ??= $this->getAvailableFields();
         foreach ($fields as $field) {
             match ($field) {
-                "category_id" => $validator->key(
+                "category_id" => $validator = $validator->key(
                     "category_id",
-                    Validator::notEmpty()->uuid(),
+                    Validator::notFalsy()->uuid(),
                 ),
-                "link_id" => $validator->key(
+                "link_id" => $validator = $validator->key(
                     "link_id",
-                    Validator::notEmpty()->uuid(),
+                    Validator::notFalsy()->uuid(),
                 ),
                 default => throw new InvalidArgumentException(
                     "Unknown field: {$field}",
@@ -68,7 +68,7 @@ final class CategoryLinkInputSpec implements InputSpecInterface
 
         try {
             $validator->assert($data);
-        } catch (NestedValidationException $exception) {
+        } catch (ValidationException $exception) {
             throw new ValidationFailedException($exception->getMessages());
         }
     }

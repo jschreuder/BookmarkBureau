@@ -5,8 +5,8 @@ namespace jschreuder\BookmarkBureau\InputSpec;
 use InvalidArgumentException;
 use jschreuder\BookmarkBureau\Util\Filter;
 use jschreuder\Middle\Exception\ValidationFailedException;
-use Respect\Validation\Exceptions\NestedValidationException;
-use Respect\Validation\Validator;
+use Respect\Validation\Exceptions\ValidationException;
+use Respect\Validation\ValidatorBuilder as Validator;
 
 final class LoginInputSpec implements InputSpecInterface
 {
@@ -65,19 +65,19 @@ final class LoginInputSpec implements InputSpecInterface
         $fields ??= $this->getAvailableFields();
         foreach ($fields as $field) {
             match ($field) {
-                "email" => $validator->key("email", Validator::email()),
-                "password" => $validator->key(
+                "email" => $validator = $validator->key("email", Validator::email()),
+                "password" => $validator = $validator->key(
                     "password",
-                    Validator::stringType()->notEmpty(),
+                    Validator::stringType()->notBlank(),
                 ),
-                "remember_me" => $validator->key(
+                "remember_me" => $validator = $validator->key(
                     "remember_me",
-                    Validator::optional(Validator::boolType()),
+                    Validator::undefOr(Validator::boolType()),
                 ),
-                "totp_code" => $validator->key(
+                "totp_code" => $validator = $validator->key(
                     "totp_code",
-                    Validator::optional(
-                        Validator::stringType()->length(6, 6)->digit(),
+                    Validator::undefOr(
+                        Validator::stringType()->length(Validator::equals(6))->digit(),
                     ),
                 ),
                 default => throw new InvalidArgumentException(
@@ -88,7 +88,7 @@ final class LoginInputSpec implements InputSpecInterface
 
         try {
             $validator->assert($data);
-        } catch (NestedValidationException $exception) {
+        } catch (ValidationException $exception) {
             throw new ValidationFailedException($exception->getMessages());
         }
     }

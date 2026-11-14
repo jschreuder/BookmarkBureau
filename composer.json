@@ -14,22 +14,22 @@
     "php": "^8.5",
     "jschreuder/middle": "4.0.0-beta1",
     "jschreuder/middle-di": "^2.0",
-    "laminas/laminas-diactoros": "^3.8",
-    "laminas/laminas-httphandlerrunner": "^2.13",
-    "monolog/monolog": "^3.9",
-    "robmorgan/phinx": "^0.16.10",
-    "symfony/routing": "^7.3",
-    "symfony/console": "^7.3",
+    "laminas/laminas-diactoros": "^3.10",
+    "laminas/laminas-httphandlerrunner": "^2.15",
+    "monolog/monolog": "^3.12",
+    "robmorgan/phinx": "^0.16.12",
+    "symfony/routing": "^8.1",
+    "symfony/console": "^8.1",
     "ramsey/uuid": "^4.9",
-    "respect/validation": "^2.4",
-    "spomky-labs/otphp": "^11.3",
-    "symfony/clock": "^7.3",
+    "respect/validation": "^3.1",
+    "spomky-labs/otphp": "^11.5",
+    "symfony/clock": "^8.1",
     "lcobucci/jwt": "^5.6"
   },
   "require-dev": {
-    "pestphp/pest": "^4.1",
+    "pestphp/pest": "^5.3",
     "mockery/mockery": "^1.6",
-    "phpstan/phpstan": "^2.1"
+    "phpstan/phpstan": "^2.3"
   },
   "autoload": {
     "psr-4": {
