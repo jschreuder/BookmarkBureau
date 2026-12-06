@@ -99,6 +99,8 @@ jobs:
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     needs: [backend-tests, frontend-tests]
+    permissions:
+      contents: write
 
     steps:
       - uses: actions/checkout@v7
